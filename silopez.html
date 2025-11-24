@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SiLopez | Soluciones Tecnológicas Integrales</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            900: '#0c4a6e',
+                        },
+                        secondary: {
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth gradient animation */
+        @keyframes blob {
+            0% { transform: translate(0px, 0px) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+            100% { transform: translate(0px, 0px) scale(1); }
+        }
+        .animate-blob {
+            animation: blob 7s infinite;
+        }
+        .animation-delay-2000 {
+            animation-delay: 2s;
+        }
+        .animation-delay-4000 {
+            animation-delay: 4s;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .dark .glass-card {
+            background: rgba(17, 24, 39, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-300">
+
+    <!-- Background Elements -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-primary-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
+        <div class="absolute top-0 right-1/4 w-96 h-96 bg-secondary-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
+        <div class="absolute -bottom-32 left-1/3 w-96 h-96 bg-pink-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-4000"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-secondary-600 flex items-center justify-center text-white font-bold text-xl shadow-lg">
+                        S
+                    </div>
+                    <span class="font-bold text-2xl tracking-tight text-slate-800 dark:text-white">SILOPEZ</span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#soluciones" class="text-sm font-medium hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Soluciones</a>
+                    <a href="#sectores" class="text-sm font-medium hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Sectores</a>
+                    <a href="#nosotros" class="text-sm font-medium hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Nosotros</a>
+                    
+                    <!-- Theme Toggle -->
+                    <button id="theme-toggle" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-slate-800 transition-colors focus:outline-none">
+                        <i class="fas fa-moon dark:hidden text-slate-600"></i>
+                        <i class="fas fa-sun hidden dark:block text-yellow-400"></i>
+                    </button>
+
+                    <a href="#contacto" class="px-5 py-2.5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-semibold text-sm hover:shadow-lg hover:scale-105 transition-all duration-300">
+                        Contáctanos
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-600 dark:text-slate-200 hover:text-primary-500 focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden glass-card absolute top-20 left-0 w-full p-4 border-t border-gray-100 dark:border-gray-700 shadow-xl">
+            <div class="flex flex-col space-y-4">
+                <a href="#soluciones" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-100 dark:hover:bg-slate-800">Soluciones</a>
+                <a href="#sectores" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-100 dark:hover:bg-slate-800">Sectores</a>
+                <a href="#contacto" class="block w-full text-center px-5 py-3 rounded-xl bg-primary-600 text-white font-bold">Contactar Ahora</a>
+                <button id="theme-toggle-mobile" class="flex items-center justify-center gap-2 w-full py-2 border rounded-lg dark:border-gray-600">
+                    <span class="dark:hidden">Modo Oscuro</span>
+                    <span class="hidden dark:block">Modo Claro</span>
+                    <i class="fas fa-adjust"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <span class="inline-block py-1 px-3 rounded-full bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-300 text-sm font-semibold mb-6 animate-fade-in-up">
+                Software Empresarial en la Nube 24/7
+            </span>
+            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-8 leading-tight">
+                Gestiona tu negocio con <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-secondary-500">Inteligencia y Control</span>
+            </h1>
+            <p class="mt-4 max-w-2xl mx-auto text-xl text-slate-600 dark:text-slate-300 mb-10">
+                La plataforma integral "El Contador" unifica ventas, inventario, nómina y contabilidad. Especializada para calzado, restaurantes y comercio retail en Colombia.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#contacto" class="px-8 py-4 rounded-full bg-gradient-to-r from-primary-600 to-secondary-600 text-white font-bold text-lg shadow-lg hover:shadow-primary-500/50 hover:scale-105 transition-all duration-300 flex items-center justify-center gap-2">
+                    <i class="fas fa-rocket"></i> Solicitar Demo
+                </a>
+                <a href="#soluciones" class="px-8 py-4 rounded-full glass-card text-slate-800 dark:text-white font-bold text-lg hover:bg-white/50 dark:hover:bg-slate-800/50 transition-all duration-300 flex items-center justify-center gap-2">
+                    <i class="fas fa-play-circle text-primary-500"></i> Ver Módulos
+                </a>
+            </div>
+            
+            <!-- Hero Dashboard Preview Mockup -->
+            <div class="mt-16 relative mx-auto max-w-5xl">
+                <div class="rounded-2xl glass-card p-2 shadow-2xl border border-gray-200 dark:border-gray-700">
+                    <div class="rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800 aspect-[16/9] relative group">
+                        <!-- Mockup Content Abstract -->
+                        <div class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-800 dark:to-slate-900">
+                           <div class="w-full h-full p-8 flex flex-col gap-4">
+                                <!-- Fake Header -->
+                                <div class="flex justify-between items-center mb-4">
+                                    <div class="h-8 w-32 bg-gray-300 dark:bg-gray-600 rounded-lg animate-pulse"></div>
+                                    <div class="flex gap-2">
+                                        <div class="h-8 w-8 bg-blue-400 rounded-full"></div>
+                                        <div class="h-8 w-8 bg-gray-300 dark:bg-gray-600 rounded-full"></div>
+                                    </div>
+                                </div>
+                                <!-- Fake Charts -->
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 h-full">
+                                    <div class="col-span-2 bg-white dark:bg-gray-700 rounded-xl shadow-sm p-4 flex flex-col justify-end">
+                                        <div class="flex items-end gap-2 h-32">
+                                            <div class="w-1/6 bg-primary-200 h-1/2 rounded-t-md"></div>
+                                            <div class="w-1/6 bg-primary-300 h-2/3 rounded-t-md"></div>
+                                            <div class="w-1/6 bg-primary-400 h-1/3 rounded-t-md"></div>
+                                            <div class="w-1/6 bg-primary-500 h-3/4 rounded-t-md"></div>
+                                            <div class="w-1/6 bg-primary-600 h-full rounded-t-md shadow-lg shadow-primary-500/30"></div>
+                                            <div class="w-1/6 bg-primary-300 h-1/2 rounded-t-md"></div>
+                                        </div>
+                                    </div>
+                                    <div class="bg-white dark:bg-gray-700 rounded-xl shadow-sm p-4 flex flex-col gap-3">
+                                        <div class="h-2 w-1/2 bg-gray-200 dark:bg-gray-500 rounded"></div>
+                                        <div class="h-8 w-full bg-green-100 dark:bg-green-900/30 rounded flex items-center px-2 text-green-600 text-xs font-bold">+24% Ventas</div>
+                                        <div class="mt-auto h-20 w-20 rounded-full border-4 border-secondary-500 self-center"></div>
+                                    </div>
+                                </div>
+                           </div>
+                        </div>
+                        <!-- Overlay Text -->
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40 backdrop-blur-sm">
+                            <span class="text-white font-bold text-2xl">Interfaz "El Contador"</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services / Modules Grid -->
+    <section id="soluciones" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-base text-primary-600 dark:text-primary-400 font-semibold tracking-wide uppercase">Ecosistema Digital</h2>
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight sm:text-4xl">
+                    Todo lo que tu empresa necesita
+                </p>
+                <p class="mt-4 max-w-2xl text-xl text-slate-500 dark:text-slate-400 mx-auto">
+                    Módulos interconectados para un control total de tu operación.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="glass-card p-6 rounded-2xl hover:-translate-y-2 transition-transform duration-300">
+                    <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/50 rounded-lg flex items-center justify-center mb-4 text-blue-600 dark:text-blue-400">
+                        <i class="fas fa-cash-register text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">POS Electrónico</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm">Facturación rápida en punto de venta, integrada con inventarios y cajón monedero.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-card p-6 rounded-2xl hover:-translate-y-2 transition-transform duration-300">
+                    <div class="w-12 h-12 bg-green-100 dark:bg-green-900/50 rounded-lg flex items-center justify-center mb-4 text-green-600 dark:text-green-400">
+                        <i class="fas fa-chart-line text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Contabilidad</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm">Balances automáticos, NIIF, medios magnéticos y reportes tributarios al día.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-card p-6 rounded-2xl hover:-translate-y-2 transition-transform duration-300">
+                    <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900/50 rounded-lg flex items-center justify-center mb-4 text-purple-600 dark:text-purple-400">
+                        <i class="fas fa-boxes text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Inventarios</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm">Control de stock en tiempo real, múltiples bodegas y alertas de agotados.</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="glass-card p-6 rounded-2xl hover:-translate-y-2 transition-transform duration-300">
+                    <div class="w-12 h-12 bg-orange-100 dark:bg-orange-900/50 rounded-lg flex items-center justify-center mb-4 text-orange-600 dark:text-orange-400">
+                        <i class="fas fa-users-cog text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Nómina</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm">Liquidación automática de empleados, prestaciones sociales y seguridad social.</p>
+                </div>
+                 <!-- Card 5 -->
+                 <div class="glass-card p-6 rounded-2xl hover:-translate-y-2 transition-transform duration-300">
+                    <div class="w-12 h-12 bg-red-100 dark:bg-red-900/50 rounded-lg flex items-center justify-center mb-4 text-red-600 dark:text-red-400">
+                        <i class="fas fa-file-invoice-dollar text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Facturación Electrónica</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm">Emisión directa a la DIAN sin intermediarios costosos. Rápido y seguro.</p>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="glass-card p-6 rounded-2xl hover:-translate-y-2 transition-transform duration-300">
+                    <div class="w-12 h-12 bg-teal-100 dark:bg-teal-900/50 rounded-lg flex items-center justify-center mb-4 text-teal-600 dark:text-teal-400">
+                        <i class="fas fa-cloud text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Sistemas en Línea</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm">Accede a tu información desde cualquier lugar del mundo. Tu oficina en la nube.</p>
+                </div>
+                 <!-- Card 7 -->
+                 <div class="glass-card p-6 rounded-2xl hover:-translate-y-2 transition-transform duration-300">
+                    <div class="w-12 h-12 bg-indigo-100 dark:bg-indigo-900/50 rounded-lg flex items-center justify-center mb-4 text-indigo-600 dark:text-indigo-400">
+                        <i class="fas fa-wallet text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Cartera y Tesorería</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm">Gestión de cobros, pagos a proveedores y flujo de caja proyectado.</p>
+                </div>
+                 <!-- Card 8 -->
+                 <div class="glass-card p-6 rounded-2xl hover:-translate-y-2 transition-transform duration-300">
+                    <div class="w-12 h-12 bg-pink-100 dark:bg-pink-900/50 rounded-lg flex items-center justify-center mb-4 text-pink-600 dark:text-pink-400">
+                        <i class="fas fa-chart-pie text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Costos y Presupuestos</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm">Análisis detallado de rentabilidad por producto y centro de costos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Industries Section -->
+    <section id="sectores" class="py-20 bg-white/50 dark:bg-slate-800/50 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">Adaptado a tu Industria</h2>
+                    <p class="text-lg text-slate-600 dark:text-slate-300 mb-8">
+                        No somos un software genérico. Entendemos las necesidades específicas de tu sector con módulos especializados.
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-green-500 text-xl"></i>
+                            <span class="font-medium">Almacenes de Calzado y Ropa (Tallas y Colores)</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-green-500 text-xl"></i>
+                            <span class="font-medium">Restaurantes y Bares (Mesas, Comandas, Propinas)</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-green-500 text-xl"></i>
+                            <span class="font-medium">Ferreterías (Inventarios masivos, unidades de medida)</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-green-500 text-xl"></i>
+                            <span class="font-medium">Fruver y Supermercados (Balanzas, productos perecederos)</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check-circle text-green-500 text-xl"></i>
+                            <span class="font-medium">Joyerías y Papelerías</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="md:w-1/2 grid grid-cols-2 gap-4">
+                    <div class="space-y-4 transform md:translate-y-8">
+                        <div class="bg-gradient-to-br from-orange-400 to-orange-600 rounded-2xl p-6 text-white text-center shadow-lg">
+                            <i class="fas fa-shoe-prints text-4xl mb-2"></i>
+                            <p class="font-bold">Moda</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-blue-400 to-blue-600 rounded-2xl p-6 text-white text-center shadow-lg">
+                            <i class="fas fa-utensils text-4xl mb-2"></i>
+                            <p class="font-bold">Gastro</p>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="bg-gradient-to-br from-gray-600 to-gray-800 rounded-2xl p-6 text-white text-center shadow-lg">
+                            <i class="fas fa-hammer text-4xl mb-2"></i>
+                            <p class="font-bold">Ferretería</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-green-400 to-green-600 rounded-2xl p-6 text-white text-center shadow-lg">
+                            <i class="fas fa-carrot text-4xl mb-2"></i>
+                            <p class="font-bold">Fruver</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA / Contact Section -->
+    <section id="contacto" class="py-20 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-card rounded-3xl p-8 md:p-12 text-center shadow-2xl relative overflow-hidden">
+                <!-- Decorative Circles -->
+                <div class="absolute top-0 right-0 -mr-10 -mt-10 w-40 h-40 bg-primary-500 rounded-full blur-3xl opacity-20"></div>
+                <div class="absolute bottom-0 left-0 -ml-10 -mb-10 w-40 h-40 bg-secondary-500 rounded-full blur-3xl opacity-20"></div>
+                
+                <h2 class="text-3xl font-bold mb-4 relative z-10">¿Listo para modernizar tu negocio?</h2>
+                <p class="text-slate-600 dark:text-slate-300 mb-8 relative z-10">
+                    Contáctanos hoy mismo. Estamos ubicados en Bucaramanga, Santander y atendemos a toda Colombia.
+                </p>
+
+                <div class="grid md:grid-cols-2 gap-8 text-left mb-8 relative z-10 bg-white/50 dark:bg-slate-800/50 p-6 rounded-xl">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-primary-100 dark:bg-primary-900 flex items-center justify-center text-primary-600 shrink-0">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 font-semibold uppercase">Llámanos / WhatsApp</p>
+                            <a href="tel:3153760984" class="text-lg font-bold hover:text-primary-500 transition-colors">315-3760984</a>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-primary-100 dark:bg-primary-900 flex items-center justify-center text-primary-600 shrink-0">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 font-semibold uppercase">Correo Electrónico</p>
+                            <a href="mailto:contacto@silopez.com" class="text-lg font-bold hover:text-primary-500 transition-colors break-all">contacto@silopez.com</a>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="https://wa.me/573153760984" target="_blank" class="inline-flex items-center justify-center w-full md:w-auto px-8 py-4 bg-green-500 hover:bg-green-600 text-white rounded-full font-bold text-lg transition-all shadow-lg hover:shadow-green-500/40 relative z-10">
+                    <i class="fab fa-whatsapp mr-2 text-2xl"></i> Chatear con un Asesor
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-slate-900 border-t border-gray-200 dark:border-gray-800 pt-12 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-primary-500 to-secondary-600 flex items-center justify-center text-white font-bold shadow-md">
+                            S
+                        </div>
+                        <span class="font-bold text-xl tracking-tight">SILOPEZ</span>
+                    </div>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm">
+                        Sistemas Integrados. El Contador. <br>
+                        Tecnología para el crecimiento empresarial.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Módulos</h4>
+                    <ul class="space-y-2 text-sm text-slate-500 dark:text-slate-400">
+                        <li><a href="#" class="hover:text-primary-500">POS & Facturación</a></li>
+                        <li><a href="#" class="hover:text-primary-500">Contabilidad NIIF</a></li>
+                        <li><a href="#" class="hover:text-primary-500">Nómina Electrónica</a></li>
+                        <li><a href="#" class="hover:text-primary-500">Inventarios</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Legal</h4>
+                    <ul class="space-y-2 text-sm text-slate-500 dark:text-slate-400">
+                        <li><a href="#" class="hover:text-primary-500">Política de Privacidad</a></li>
+                        <li><a href="#" class="hover:text-primary-500">Términos de Uso</a></li>
+                        <li><a href="#" class="hover:text-primary-500">Soporte Técnico</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-200 dark:border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-slate-400 text-sm text-center md:text-left">
+                    &copy; 2024 Silopez.com. Bucaramanga, Colombia. Todos los derechos reservados.
+                </p>
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                    <a href="#" class="text-slate-400 hover:text-primary-500"><i class="fab fa-facebook text-xl"></i></a>
+                    <a href="#" class="text-slate-400 hover:text-primary-500"><i class="fab fa-instagram text-xl"></i></a>
+                    <a href="#" class="text-slate-400 hover:text-primary-500"><i class="fab fa-linkedin text-xl"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Theme Toggle Logic
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeToggleMobile = document.getElementById('theme-toggle-mobile');
+        
+        function toggleTheme() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.theme = 'light';
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.theme = 'dark';
+            }
+        }
+
+        themeToggleBtn.addEventListener('click', toggleTheme);
+        if(themeToggleMobile) themeToggleMobile.addEventListener('click', toggleTheme);
+
+        // Check Local Storage
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+
+        // Mobile Menu Logic
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 10) {
+                navbar.classList.add('bg-white/80', 'dark:bg-slate-900/80', 'backdrop-blur-md', 'shadow-sm');
+            } else {
+                navbar.classList.remove('bg-white/80', 'dark:bg-slate-900/80', 'backdrop-blur-md', 'shadow-sm');
+            }
+        });
+    </script>
+</body>
+</html>
